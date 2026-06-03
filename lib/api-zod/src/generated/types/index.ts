@@ -35,6 +35,8 @@ export * from './historicalPatternsResult';
 export * from './historicalPatternsResultHistoricalEdge';
 export * from './hurstAnalysis';
 export * from './hurstAnalysisRegime';
+export * from './marketTrendResult';
+export * from './marketTrendResultTrend';
 export * from './monteCarloResult';
 export * from './monteCarloResultPercentiles';
 export * from './multiSignalResult';

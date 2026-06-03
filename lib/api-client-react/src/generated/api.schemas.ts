@@ -5,6 +5,34 @@
  * QuantFX - Motor Quantitativo Adaptativo EUR/USD via Binance (26 layers)
  * OpenAPI spec version: 0.3.0
  */
+export type MarketTrendResultTrend = typeof MarketTrendResultTrend[keyof typeof MarketTrendResultTrend];
+
+
+export const MarketTrendResultTrend = {
+  STRONG_BULLISH: 'STRONG_BULLISH',
+  BULLISH: 'BULLISH',
+  NEUTRAL: 'NEUTRAL',
+  BEARISH: 'BEARISH',
+  STRONG_BEARISH: 'STRONG_BEARISH',
+} as const;
+
+export interface MarketTrendResult {
+  trend: MarketTrendResultTrend;
+  /** -100 (max bear) to +100 (max bull) */
+  trendScore: number;
+  ema9: number;
+  ema21: number;
+  ema50: number;
+  ema200: number;
+  /** 0–1 — how aligned all EMAs are */
+  trendStrength: number;
+  priceAboveEMA200: boolean;
+  /** 20-bar price change in pips */
+  momentum20: number;
+  description: string;
+  timestamp: number;
+}
+
 export interface HealthStatus {
   status: string;
 }

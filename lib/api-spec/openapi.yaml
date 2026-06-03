@@ -206,6 +206,20 @@ paths:
               schema:
                 $ref: "#/components/schemas/HistoricalPatternsResult"
 
+  /analysis/market-trend:
+    get:
+      operationId: getMarketTrend
+      tags: [analysis]
+      summary: Macro trend via multi-EMA analysis (Phase 4)
+      description: Classifies EUR/USD macro trend using EMA 9/21/50/200 stacking and momentum. Returns STRONG_BULLISH → STRONG_BEARISH with raw EMA levels.
+      responses:
+        "200":
+          description: Market trend result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MarketTrendResult"
+
   /analysis/bayesian:
     get:
       operationId: getBayesianUpdate
@@ -485,6 +499,48 @@ paths:
 
 components:
   schemas:
+    MarketTrendResult:
+      type: object
+      properties:
+        trend:
+          type: string
+          enum: [STRONG_BULLISH, BULLISH, NEUTRAL, BEARISH, STRONG_BEARISH]
+        trendScore:
+          type: number
+          description: "-100 (max bear) to +100 (max bull)"
+        ema9:
+          type: number
+        ema21:
+          type: number
+        ema50:
+          type: number
+        ema200:
+          type: number
+        trendStrength:
+          type: number
+          description: "0–1 — how aligned all EMAs are"
+        priceAboveEMA200:
+          type: boolean
+        momentum20:
+          type: number
+          description: "20-bar price change in pips"
+        description:
+          type: string
+        timestamp:
+          type: number
+      required:
+        - trend
+        - trendScore
+        - ema9
+        - ema21
+        - ema50
+        - ema200
+        - trendStrength
+        - priceAboveEMA200
+        - momentum20
+        - description
+        - timestamp
+
     HealthStatus:
       type: object
       properties:

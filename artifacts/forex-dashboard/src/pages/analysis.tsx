@@ -10,6 +10,7 @@ import {
   useGetTrapDetection,
   useGetQuantMetrics,
   useGetSimulation,
+  useGetMarketTrend,
 } from "@workspace/api-client-react";
 import {
   getGetAdaptiveRegimeQueryKey,
@@ -23,10 +24,11 @@ import {
   getGetTrapDetectionQueryKey,
   getGetQuantMetricsQueryKey,
   getGetSimulationQueryKey,
+  getGetMarketTrendQueryKey,
 } from "@workspace/api-client-react";
 import { useState } from "react";
 import { Slider } from "@/components/ui/slider";
-import { Activity, ShieldAlert, Cpu, Network, Layers, BarChart2, CheckCircle2, AlertTriangle, XCircle, Search } from "lucide-react";
+import { Activity, ShieldAlert, Cpu, Network, Layers, BarChart2, CheckCircle2, AlertTriangle, XCircle, Search, TrendingUp, TrendingDown, Minus } from "lucide-react";
 
 function fmt(n: number | undefined | null, digits = 4): string {
   if (n == null) return "-";
@@ -47,6 +49,99 @@ function Card({ title, icon: Icon, children }: { title: string; icon: any; child
       </h3>
       {children}
     </div>
+  );
+}
+
+const TREND_CONFIG = {
+  STRONG_BULLISH: { color: "text-emerald-400", bg: "bg-emerald-400/10 border-emerald-400/30", icon: TrendingUp },
+  BULLISH:        { color: "text-primary",      bg: "bg-primary/10 border-primary/30",         icon: TrendingUp },
+  NEUTRAL:        { color: "text-muted-foreground", bg: "bg-muted/20 border-border",            icon: Minus },
+  BEARISH:        { color: "text-orange-400",   bg: "bg-orange-400/10 border-orange-400/30",   icon: TrendingDown },
+  STRONG_BEARISH: { color: "text-destructive",  bg: "bg-destructive/10 border-destructive/30", icon: TrendingDown },
+} as const;
+
+function EmaBar({ label, value, refPrice }: { label: string; value: number; refPrice: number }) {
+  const diffPips = ((refPrice - value) / 0.0001);
+  const isAbove = refPrice > value;
+  return (
+    <div className="flex items-center justify-between text-[10px]">
+      <span className="text-muted-foreground w-10">EMA{label}</span>
+      <span className="font-mono text-foreground w-16 text-right">{value.toFixed(5)}</span>
+      <span className={`font-mono w-16 text-right ${isAbove ? "text-primary" : "text-destructive"}`}>
+        {isAbove ? "+" : ""}{diffPips.toFixed(1)}p
+      </span>
+    </div>
+  );
+}
+
+function MarketTrendPanel() {
+  const { data } = useGetMarketTrend({
+    query: { refetchInterval: 15000, queryKey: getGetMarketTrendQueryKey() },
+  });
+
+  if (!data) return <div className="h-48 animate-pulse bg-muted rounded-lg mx-3" />;
+
+  const cfg = TREND_CONFIG[data.trend];
+  const TrendIcon = cfg.icon;
+  const scoreAbs = Math.abs(data.trendScore);
+  const scoreColor = data.trendScore > 0 ? "bg-primary" : data.trendScore < 0 ? "bg-destructive" : "bg-muted-foreground";
+
+  return (
+    <Card title="Tendência de Mercado (EMA 9/21/50/200)" icon={TrendingUp}>
+      {/* Trend badge */}
+      <div className={`flex items-center gap-2 rounded border px-3 py-2 mb-3 ${cfg.bg}`}>
+        <TrendIcon className={`w-4 h-4 ${cfg.color}`} />
+        <span className={`text-xs font-bold uppercase ${cfg.color}`}>{data.trend.replace(/_/g, " ")}</span>
+        <span className="ml-auto font-mono text-xs text-muted-foreground">{data.description}</span>
+      </div>
+
+      {/* Score bar */}
+      <div className="mb-3">
+        <div className="flex justify-between text-[9px] text-muted-foreground mb-1">
+          <span>Score de Tendência</span>
+          <span className={`font-mono font-bold ${cfg.color}`}>{data.trendScore > 0 ? "+" : ""}{data.trendScore}</span>
+        </div>
+        <div className="relative h-2 bg-muted rounded-full overflow-hidden">
+          {/* centre line */}
+          <div className="absolute top-0 left-1/2 w-px h-full bg-border/60" />
+          <div
+            className={`absolute top-0 h-full rounded-full transition-all ${scoreColor}`}
+            style={{
+              width: `${scoreAbs / 2}%`,
+              left: data.trendScore >= 0 ? "50%" : `${50 - scoreAbs / 2}%`,
+            }}
+          />
+        </div>
+      </div>
+
+      {/* EMA stack */}
+      <div className="rounded border border-border bg-muted/10 p-2 space-y-1.5 mb-3">
+        <EmaBar label="9"   value={data.ema9}   refPrice={data.ema9}   />
+        <EmaBar label="21"  value={data.ema21}  refPrice={data.ema9}   />
+        <EmaBar label="50"  value={data.ema50}  refPrice={data.ema9}   />
+        <EmaBar label="200" value={data.ema200} refPrice={data.ema9}   />
+      </div>
+
+      {/* Quick stats */}
+      <div className="grid grid-cols-3 gap-2">
+        <div className="rounded border border-border bg-muted/20 p-2 text-center">
+          <div className="text-[9px] text-muted-foreground uppercase">Força</div>
+          <div className="font-mono text-xs text-foreground">{(data.trendStrength * 100).toFixed(0)}%</div>
+        </div>
+        <div className="rounded border border-border bg-muted/20 p-2 text-center">
+          <div className="text-[9px] text-muted-foreground uppercase">Mom 20</div>
+          <div className={`font-mono text-xs font-bold ${data.momentum20 >= 0 ? "text-primary" : "text-destructive"}`}>
+            {data.momentum20 >= 0 ? "+" : ""}{data.momentum20.toFixed(1)}p
+          </div>
+        </div>
+        <div className="rounded border border-border bg-muted/20 p-2 text-center">
+          <div className="text-[9px] text-muted-foreground uppercase">vs EMA200</div>
+          <div className={`font-mono text-xs font-bold ${data.priceAboveEMA200 ? "text-primary" : "text-destructive"}`}>
+            {data.priceAboveEMA200 ? "Acima" : "Abaixo"}
+          </div>
+        </div>
+      </div>
+    </Card>
   );
 }
 
@@ -335,7 +430,8 @@ export default function Analysis() {
         <h1 className="text-lg font-semibold text-foreground">Análise Profunda</h1>
         <p className="text-[10px] text-muted-foreground">Inspeção das 26 Camadas</p>
       </div>
-      
+
+      <MarketTrendPanel />
       <AdaptiveRegimePanel />
       <ExpertVotesPanel />
       <ConsensusPanel />

@@ -4,6 +4,7 @@ import { computeAdaptiveRegime } from "../lib/marketRegimeEngine";
 import { computeHurst } from "../lib/hurst";
 import { runMonteCarlo } from "../lib/montecarlo";
 import { getLogReturns, getLatestPrice } from "../lib/priceBuffer";
+import { computeMarketTrend } from "../lib/marketTrendEngine";
 import {
   GetVolatilityResponse,
   GetHurstExponentResponse,
@@ -51,6 +52,10 @@ router.get("/analysis/montecarlo", (req, res): void => {
 
   const response = GetMonteCarloResponse.parse(result);
   res.json(response);
+});
+
+router.get("/analysis/market-trend", (_req, res): void => {
+  res.json(computeMarketTrend());
 });
 
 router.get("/analysis/regime", (_req, res): void => {

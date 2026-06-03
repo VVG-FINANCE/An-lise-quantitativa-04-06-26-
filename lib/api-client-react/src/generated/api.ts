@@ -32,6 +32,7 @@ import type {
   HealthStatus,
   HistoricalPatternsResult,
   HurstAnalysis,
+  MarketTrendResult,
   MonteCarloResult,
   MultiSignalResult,
   OhlcCandle,
@@ -986,6 +987,84 @@ export function useGetHistoricalPatterns<TData = Awaited<ReturnType<typeof getHi
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getGetHistoricalPatternsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetMarketTrendUrl = () => {
+
+
+
+
+  return `/api/analysis/market-trend`
+}
+
+/**
+ * Classifies EUR/USD macro trend using EMA 9/21/50/200 stacking and momentum. Returns STRONG_BULLISH → STRONG_BEARISH with raw EMA levels.
+ * @summary Macro trend via multi-EMA analysis (Phase 4)
+ */
+export const getMarketTrend = async ( options?: RequestInit): Promise<MarketTrendResult> => {
+
+  return customFetch<MarketTrendResult>(getGetMarketTrendUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMarketTrendQueryKey = () => {
+    return [
+    `/api/analysis/market-trend`
+    ] as const;
+    }
+
+
+export const getGetMarketTrendQueryOptions = <TData = Awaited<ReturnType<typeof getMarketTrend>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMarketTrend>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMarketTrendQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMarketTrend>>> = ({ signal }) => getMarketTrend({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMarketTrend>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetMarketTrendQueryResult = NonNullable<Awaited<ReturnType<typeof getMarketTrend>>>
+export type GetMarketTrendQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Macro trend via multi-EMA analysis (Phase 4)
+ */
+
+export function useGetMarketTrend<TData = Awaited<ReturnType<typeof getMarketTrend>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMarketTrend>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetMarketTrendQueryOptions(options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

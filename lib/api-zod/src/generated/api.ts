@@ -205,6 +205,25 @@ export const GetHistoricalPatternsResponse = zod.object({
 
 
 /**
+ * Classifies EUR/USD macro trend using EMA 9/21/50/200 stacking and momentum. Returns STRONG_BULLISH → STRONG_BEARISH with raw EMA levels.
+ * @summary Macro trend via multi-EMA analysis (Phase 4)
+ */
+export const GetMarketTrendResponse = zod.object({
+  "trend": zod.enum(['STRONG_BULLISH', 'BULLISH', 'NEUTRAL', 'BEARISH', 'STRONG_BEARISH']),
+  "trendScore": zod.number().describe('-100 (max bear) to +100 (max bull)'),
+  "ema9": zod.number(),
+  "ema21": zod.number(),
+  "ema50": zod.number(),
+  "ema200": zod.number(),
+  "trendStrength": zod.number().describe('0–1 — how aligned all EMAs are'),
+  "priceAboveEMA200": zod.boolean(),
+  "momentum20": zod.number().describe('20-bar price change in pips'),
+  "description": zod.string(),
+  "timestamp": zod.number()
+})
+
+
+/**
  * @summary Bayesian signal confidence (Layer 6)
  */
 export const GetBayesianUpdateResponse = zod.object({
