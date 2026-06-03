@@ -1,0 +1,2 @@
+- [QuantFX Architecture](quantfx-arch.md) — full-stack forex simulator: Express API (port 8080, /api) + React/Vite dashboard (port 22059, /)
+- [Phase Fixes Applied](quantfx-phases.md) — all 14 phase fixes applied and passing typecheck; key decisions and gotchas

@@ -1,0 +1,261 @@
+PROMPT PARA IMPORTAÇÃO, AUDITORIA E CORREÇÃO DO PROJETO
+Vou enviar um arquivo ZIP contendo um projeto completo de um simulador quantitativo de Forex alimentado por dados da Binance.
+Sua tarefa NÃO é apenas instalar o projeto.
+Sua tarefa é:
+Importar o projeto integralmente.
+Entender toda a arquitetura.
+Auditar todos os módulos.
+Corrigir inconsistências.
+Preservar funcionalidades existentes.
+Melhorar a robustez.
+Garantir que o sistema funcione corretamente após reinicializações do Replit Free.
+REGRAS CRÍTICAS
+Antes de modificar qualquer código:
+Leia todo o projeto.
+Mapeie todas as dependências.
+Identifique todos os módulos.
+Identifique fluxos de dados.
+Identifique pontos mortos.
+Identifique placeholders.
+Identifique cálculos simulados.
+Identifique métricas decorativas.
+Não remova funcionalidades sem justificativa técnica.
+Não simplifique módulos existentes.
+Não substitua inteligência existente por versões mais simples.
+Sempre priorize:
+Precisão > Consistência > Robustez > Performance > Interface.
+FASE 1 — AUDITORIA COMPLETA DOS DADOS
+Após importar o ZIP:
+Mapear completamente:
+Binance ↓ Candles ↓ Indicadores ↓ Experts ↓ Regime ↓ Consensus ↓ Monte Carlo ↓ Bayesian ↓ Machine Learning ↓ Sinais ↓ Performance
+Produzir relatório técnico interno identificando:
+Fluxos corretos
+Fluxos quebrados
+Variáveis sem uso
+Dados não aproveitados
+Processamentos duplicados
+Métricas inconsistentes
+FASE 2 — AUDITORIA DOS 10000 CANDLES
+O sistema baixa aproximadamente 10000 candles de 1 minuto para reconstrução após hibernação do Replit.
+Verificar rigorosamente:
+Os 10000 candles estão sendo utilizados para:
+Indicadores
+Regimes
+Experts
+ML
+Monte Carlo
+Bayesian
+Pattern Matching
+?
+Verificar também:
+Os 10000 candles estão reconstruindo:
+Histórico de sinais
+TP Hits
+SL Hits
+Curva de capital
+Win Rate
+Profit Factor
+Expectancy
+Estatísticas por regime
+?
+Se não estiverem:
+Implementar imediatamente.
+Nenhum candle deve ser carregado sem gerar valor estatístico.
+FASE 3 — HISTORICAL REPLAY ENGINE
+Caso não exista:
+Criar:
+HistoricalReplayEngine
+Objetivo:
+Reconstruir automaticamente:
+Sinais históricos
+TP Hits
+SL Hits
+Equity Curve
+Performance
+Ranking dos Experts
+Performance por regime
+a partir dos 10000 candles.
+Fluxo obrigatório:
+10000 candles ↓ Replay histórico ↓ Reconstrução dos sinais ↓ Reconstrução dos resultados ↓ Reconstrução das métricas
+O sistema deve nascer já conhecendo os resultados históricos contidos nesses candles.
+FASE 4 — MARKET TREND ENGINE
+Implementar módulo dedicado para tendência.
+Hoje o sistema exibe principalmente:
+RANGE_COMPRESSION
+TRENDING_EXPANSION
+REVERSAL_ZONE
+Mas isso não informa claramente:
+Alta
+Baixa
+Neutro
+Criar:
+MarketTrendEngine
+Classificações:
+STRONG_BULLISH
+BULLISH
+NEUTRAL
+BEARISH
+STRONG_BEARISH
+Baseado em:
+Estrutura
+MultiTF
+EMA Slope
+Hurst
+ADX
+Momentum
+Volatilidade
+O painel deve exibir simultaneamente:
+Regime + Tendência.
+FASE 5 — MÉTRICAS OPERACIONAIS REAIS
+Auditar:
+quantitativeMetrics.ts
+performanceEngine.ts
+Separar:
+MARKET METRICS
+e
+SYSTEM METRICS
+Sharpe, Sortino e Calmar operacionais devem utilizar exclusivamente:
+trades encerrados
+TP Hits
+SL Hits
+curva de capital
+Nunca candles diretamente.
+FASE 6 — QUORUM INSTITUCIONAL
+Criar:
+STRICT_QUORUM_MODE
+Quando:
+quorumReached == false
+forçar:
+direction = NEUTRAL
+Bloqueando sinais de baixa convicção.
+FASE 7 — TRADE QUALITY ENGINE
+Corrigir score.
+Se:
+direction == NEUTRAL
+score = 0
+Aplicar penalizações:
+Sem quórum: -40
+Monte Carlo negativo: -30
+Bayesian < 50%: -20
+Trap Detection: -50
+Regime incompatível: -30
+FASE 8 — MONTE CARLO CONDICIONAL
+Substituir:
+Monte Carlo global
+por:
+Monte Carlo condicionado ao regime.
+Não misturar:
+compressão
+tendência
+reversão
+na mesma distribuição estatística.
+FASE 9 — HISTORICAL PATTERN ENGINE
+Expandir vetor de similaridade.
+Adicionar:
+Regime
+Hurst
+ATR
+Volatilidade
+ADX
+Momentum
+Estrutura
+Evitar padrões semelhantes em contextos incompatíveis.
+FASE 10 — HURST
+Substituir:
+H > 0.55
+por:
+H > 0.60
+para sinais direcionais.
+Faixa neutra:
+0.45 até 0.60
+FASE 11 — MACHINE LEARNING
+Implementar:
+resetModel()
+antes de:
+retrainModel()
+Garantir independência estatística.
+Manter:
+Walk Forward
+Out of Sample
+Temporal Validation
+FASE 12 — ADAPTIVE TARGET ENGINE
+Eliminar TP fixo.
+Criar:
+expectedMovePips
+Baseado em:
+ATR
+Regime
+Tendência
+Hurst
+Momentum
+Estrutura
+Monte Carlo
+Bayesian
+MultiTF
+REGRA DE OPORTUNIDADE
+Se:
+expectedMovePips < 5
+forçar:
+NEUTRAL
+Não operar movimentos inferiores a 5 pips líquidos.
+PERFIS
+Scalper:
+5–15 pips
+Day Trade:
+15–50 pips
+Swing:
+30–100 pips
+Position:
+50–300+ pips
+Todos adaptativos.
+Nunca fixos.
+FASE 13 — DYNAMIC SPREAD ENGINE
+Auditar imediatamente:
+O spread está fixo?
+Se estiver:
+Remover.
+Implementar:
+dynamicSpread
+Baseado em:
+Bid/Ask disponível
+Volatilidade
+Sessão
+Histórico recente
+O spread deve afetar:
+Score
+Kelly
+Monte Carlo
+Targets
+Expectancy
+FASE 14 — SYSTEM AUDIT DASHBOARD
+Criar painel de auditoria.
+Exibir:
+Regime
+Tendência
+Hurst
+ATR
+Bayesian
+Monte Carlo
+TP%
+SL%
+Quórum
+Score Bruto
+Score Final
+Penalizações
+Razão do sinal
+Razão do bloqueio
+VALIDAÇÃO FINAL OBRIGATÓRIA
+Após todas as correções:
+Executar auditoria completa.
+Confirmar:
+✓ Nenhum candle está sendo desperdiçado.
+✓ Os 10000 candles alimentam toda a inteligência do sistema.
+✓ O sistema reconstrói histórico após reinicialização.
+✓ Regime e Tendência são exibidos separadamente.
+✓ Sharpe/Sortino/Calmar operacionais estão corretos.
+✓ Monte Carlo é condicionado ao regime.
+✓ O spread é dinâmico.
+✓ Os alvos são adaptativos.
+✓ O sistema identifica oportunidades de 5, 20, 50, 100 ou mais pips quando houver evidência estatística.
+✓ Nenhum sinal é emitido sem convicção estatística suficiente.
+Somente considerar a tarefa concluída após apresentar relatório detalhado de todas as correções implementadas, arquivos alterados e justificativas técnicas de cada alteração.

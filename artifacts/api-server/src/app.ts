@@ -3,6 +3,7 @@ import cors from "cors";
 import pinoHttp from "pino-http";
 import router from "./routes";
 import { logger } from "./lib/logger";
+import { bootstrapPriceBuffer, startPriceBuffer } from "./lib/priceBuffer";
 
 const app: Express = express();
 
@@ -30,5 +31,12 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/api", router);
+
+void bootstrapPriceBuffer().then(() => {
+  startPriceBuffer();
+}).catch((err) => {
+  logger.error({ err }, "Fatal bootstrap error");
+  startPriceBuffer();
+});
 
 export default app;

@@ -2,21 +2,31 @@ openapi: 3.1.0
 info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
-  version: 0.1.0
-  description: API specification
+  version: 0.3.0
+  description: QuantFX - Motor Quantitativo Adaptativo EUR/USD via Binance (26 layers)
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: forex
+    description: Live EUR/USD price data from Binance
+  - name: analysis
+    description: Quantitative analysis endpoints
+  - name: signals
+    description: Trading signal generation
+  - name: performance
+    description: Performance metrics and expert rankings
+  - name: system
+    description: System status and readiness
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +34,455 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /forex/price:
+    get:
+      operationId: getCurrentPrice
+      tags: [forex]
+      summary: Get current EUR/USD price
+      responses:
+        "200":
+          description: Current price data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PriceData"
+        "503":
+          description: Data source unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /forex/candles:
+    get:
+      operationId: getCandles
+      tags: [forex]
+      summary: Get M1 OHLC candles
+      responses:
+        "200":
+          description: List of OHLC candles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/OhlcCandle"
+
+  /forex/returns:
+    get:
+      operationId: getLogReturns
+      tags: [forex]
+      summary: Get log returns series
+      responses:
+        "200":
+          description: Log returns data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReturnsData"
+
+  /analysis/volatility:
+    get:
+      operationId: getVolatility
+      tags: [analysis]
+      summary: Get rolling volatility metrics
+      responses:
+        "200":
+          description: Volatility analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VolatilityAnalysis"
+
+  /analysis/hurst:
+    get:
+      operationId: getHurstExponent
+      tags: [analysis]
+      summary: Compute Hurst exponent
+      responses:
+        "200":
+          description: Hurst exponent result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HurstAnalysis"
+
+  /analysis/montecarlo:
+    get:
+      operationId: getMonteCarlo
+      tags: [analysis]
+      summary: Monte Carlo simulation
+      parameters:
+        - in: query
+          name: tp_pips
+          schema:
+            type: number
+        - in: query
+          name: sl_pips
+          schema:
+            type: number
+        - in: query
+          name: horizon
+          schema:
+            type: integer
+        - in: query
+          name: paths
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Monte Carlo simulation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MonteCarloResult"
+
+  /analysis/regime:
+    get:
+      operationId: getMarketRegime
+      tags: [analysis]
+      summary: Basic market regime classification
+      responses:
+        "200":
+          description: Regime classification
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegimeClassification"
+
+  /analysis/adaptive-regime:
+    get:
+      operationId: getAdaptiveRegime
+      tags: [analysis]
+      summary: Enhanced 5-state adaptive regime (Layer 1)
+      description: Classifies regime into one of 5 states using Hurst, ADX-proxy, Bollinger Band width and volatility percentile
+      responses:
+        "200":
+          description: Adaptive regime
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdaptiveRegime"
+
+  /analysis/experts:
+    get:
+      operationId: getExpertVotes
+      tags: [analysis]
+      summary: Individual expert votes (Layers 2-3)
+      description: Returns votes from all 7 independent quantitative experts with weights per current regime
+      responses:
+        "200":
+          description: Expert vote list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExpertVoteList"
+
+  /analysis/consensus:
+    get:
+      operationId: getConsensus
+      tags: [analysis]
+      summary: Weighted consensus of all experts (Layer 4)
+      responses:
+        "200":
+          description: Consensus result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConsensusResult"
+
+  /analysis/patterns:
+    get:
+      operationId: getHistoricalPatterns
+      tags: [analysis]
+      summary: Historical pattern matching (Layer 5)
+      description: Finds the 5 most similar past market contexts using feature cosine similarity
+      responses:
+        "200":
+          description: Historical patterns
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoricalPatternsResult"
+
+  /analysis/bayesian:
+    get:
+      operationId: getBayesianUpdate
+      tags: [analysis]
+      summary: Bayesian signal confidence (Layer 6)
+      responses:
+        "200":
+          description: Bayesian posterior update
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BayesianResult"
+
+  /analysis/anomaly:
+    get:
+      operationId: getAnomalyDetection
+      tags: [analysis]
+      summary: Anomaly detection (Layer 8)
+      description: Detects price anomalies, volume spikes and liquidity gaps that reduce signal reliability
+      responses:
+        "200":
+          description: Anomaly detection result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnomalyResult"
+
+  /analysis/quantmetrics:
+    get:
+      operationId: getQuantMetrics
+      tags: [analysis]
+      summary: Quantitative performance metrics (Layer 11)
+      description: Returns Sharpe ratio, Sortino ratio, Calmar ratio, max drawdown, win rate and profit factor
+      responses:
+        "200":
+          description: Quantitative metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuantMetrics"
+
+  /analysis/features:
+    get:
+      operationId: getFeatures
+      tags: [analysis]
+      summary: ML feature vector
+      responses:
+        "200":
+          description: Feature vector
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeatureVector"
+
+  /analysis/quality:
+    get:
+      operationId: getTradeQuality
+      tags: [analysis]
+      summary: Trade quality score 0-100 (Layer 18)
+      description: Scores the current trade setup considering RR, regime alignment, expert consensus and Bayesian confidence
+      responses:
+        "200":
+          description: Trade quality
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TradeQuality"
+
+  /analysis/expectancy:
+    get:
+      operationId: getExpectancy
+      tags: [analysis]
+      summary: Mathematical expectancy (Layer 19)
+      description: E = (WR × AvgWin) - ((1-WR) × AvgLoss) from signal history
+      responses:
+        "200":
+          description: Expectancy result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExpectancyResult"
+
+  /analysis/trap:
+    get:
+      operationId: getTrapDetection
+      tags: [analysis]
+      summary: Trap detection (Layer 20)
+      description: Detects bull traps, bear traps and fake breakouts
+      responses:
+        "200":
+          description: Trap detection result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrapDetectionResult"
+
+  /analysis/breakdown:
+    get:
+      operationId: getConfidenceBreakdown
+      tags: [analysis]
+      summary: Hierarchical confidence breakdown (Layer 22)
+      description: Shows contribution of each analytical layer to the final confidence score
+      responses:
+        "200":
+          description: Confidence breakdown
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConfidenceBreakdown"
+
+  /analysis/simulate:
+    get:
+      operationId: getSimulation
+      tags: [analysis]
+      summary: Decision simulator (Layer 25)
+      description: Recalculates metrics for custom TP/SL/horizon parameters
+      parameters:
+        - in: query
+          name: tp_pips
+          schema:
+            type: number
+          description: Custom take profit in pips
+        - in: query
+          name: sl_pips
+          schema:
+            type: number
+          description: Custom stop loss in pips
+        - in: query
+          name: horizon
+          schema:
+            type: integer
+          description: Simulation horizon in candles
+      responses:
+        "200":
+          description: Simulation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SimulationResult"
+
+  /signals/generate:
+    get:
+      operationId: generateSignal
+      tags: [signals]
+      summary: Generate composite trading signal (legacy)
+      responses:
+        "200":
+          description: Trading signal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TradingSignal"
+
+  /signals/adaptive:
+    get:
+      operationId: getAdaptiveSignal
+      tags: [signals]
+      summary: Full adaptive signal with all 26 layers (Layer 26)
+      description: Orchestrates all analytical engines and returns a single comprehensive trading decision with full explanation
+      responses:
+        "200":
+          description: Adaptive signal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdaptiveSignal"
+
+  /signals/multi:
+    get:
+      operationId: getMultiSignal
+      tags: [signals]
+      summary: Multi-horizon signals (legacy)
+      responses:
+        "200":
+          description: Multi-horizon signal result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MultiSignalResult"
+
+  /signals/profiles:
+    get:
+      operationId: getProfileSignals
+      tags: [signals]
+      summary: Signals per trading profile with full analysis (Layer 13)
+      description: Returns adaptive signals tailored for SCALPER, DAY, SWING and POSITION profiles
+      responses:
+        "200":
+          description: Profile signal result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileSignalResult"
+
+  /signals/history:
+    get:
+      operationId: getSignalHistory
+      tags: [signals]
+      summary: Get signal history
+      responses:
+        "200":
+          description: Signal history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SignalRecord"
+
+  /signals/summary:
+    get:
+      operationId: getSignalSummary
+      tags: [signals]
+      summary: Signal performance summary
+      responses:
+        "200":
+          description: Signal summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SignalSummary"
+
+  /performance/metrics:
+    get:
+      operationId: getPerformanceMetrics
+      tags: [performance]
+      summary: Full system performance metrics (Layer 17)
+      description: Returns comprehensive metrics from signal history including Sharpe, Sortino, drawdown, win rate per timeframe
+      responses:
+        "200":
+          description: Performance metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PerformanceMetrics"
+
+  /performance/experts:
+    get:
+      operationId: getExpertRankings
+      tags: [performance]
+      summary: Expert ranking by performance (Layer 23)
+      description: Ranks experts by win rate, precision and regime-specific accuracy
+      responses:
+        "200":
+          description: Expert rankings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExpertRankingList"
+
+  /performance/regimes:
+    get:
+      operationId: getRegimePerformance
+      tags: [performance]
+      summary: Performance per market regime (Layer 24)
+      description: Returns win rate and average return for each regime type
+      responses:
+        "200":
+          description: Regime performance
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegimePerformanceList"
+
+  /system/status:
+    get:
+      operationId: getSystemStatus
+      tags: [system]
+      summary: System readiness status
+      responses:
+        "200":
+          description: System status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SystemStatus"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +490,1003 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+
+    PriceData:
+      type: object
+      properties:
+        price:
+          type: number
+        ask:
+          type: number
+        bid:
+          type: number
+        spread:
+          type: number
+        timestamp:
+          type: number
+        symbol:
+          type: string
+        source:
+          type: string
+      required: [price, ask, bid, spread, timestamp, symbol, source]
+
+    OhlcCandle:
+      type: object
+      properties:
+        open:
+          type: number
+        high:
+          type: number
+        low:
+          type: number
+        close:
+          type: number
+        timestamp:
+          type: number
+        volume:
+          type: integer
+      required: [open, high, low, close, timestamp, volume]
+
+    ReturnsData:
+      type: object
+      properties:
+        returns:
+          type: array
+          items:
+            type: number
+        timestamps:
+          type: array
+          items:
+            type: number
+        mean:
+          type: number
+        std:
+          type: number
+        skewness:
+          type: number
+        kurtosis:
+          type: number
+        count:
+          type: integer
+      required: [returns, timestamps, mean, std, skewness, kurtosis, count]
+
+    VolatilityAnalysis:
+      type: object
+      properties:
+        rollingVolatility:
+          type: number
+        garchVariance:
+          type: number
+        historicalVolatility:
+          type: number
+        volatilityPercentile:
+          type: number
+        regime:
+          type: string
+          enum: [low, normal, high, extreme]
+        atr:
+          type: number
+        timestamp:
+          type: number
+      required: [rollingVolatility, garchVariance, historicalVolatility, volatilityPercentile, regime, atr, timestamp]
+
+    HurstAnalysis:
+      type: object
+      properties:
+        hurstExponent:
+          type: number
+        regime:
+          type: string
+          enum: [trending, random_walk, mean_reverting]
+        regimeStrength:
+          type: number
+        confidence:
+          type: number
+        sampleSize:
+          type: integer
+        timestamp:
+          type: number
+      required: [hurstExponent, regime, regimeStrength, confidence, sampleSize, timestamp]
+
+    MonteCarloResult:
+      type: object
+      properties:
+        probTakeProfit:
+          type: number
+        probStopLoss:
+          type: number
+        probNeutral:
+          type: number
+        expectedReturn:
+          type: number
+        paths:
+          type: integer
+        horizon:
+          type: integer
+        tpPips:
+          type: number
+        slPips:
+          type: number
+        percentiles:
+          type: object
+          properties:
+            p5:
+              type: number
+            p25:
+              type: number
+            p50:
+              type: number
+            p75:
+              type: number
+            p95:
+              type: number
+          required: [p5, p25, p50, p75, p95]
+        timestamp:
+          type: number
+      required: [probTakeProfit, probStopLoss, probNeutral, expectedReturn, paths, horizon, tpPips, slPips, percentiles, timestamp]
+
+    RegimeClassification:
+      type: object
+      properties:
+        regime:
+          type: string
+          enum: [trending, mean_reverting, volatile, stable]
+        confidence:
+          type: number
+        hurstContribution:
+          type: number
+        volatilityContribution:
+          type: number
+        description:
+          type: string
+        tradingImplication:
+          type: string
+          enum: [trend_follow, range_trade, reduce_size, wait]
+        timestamp:
+          type: number
+      required: [regime, confidence, hurstContribution, volatilityContribution, description, tradingImplication, timestamp]
+
+    AdaptiveRegime:
+      type: object
+      properties:
+        regime:
+          type: string
+          enum: [TRENDING_EXPANSION, TRENDING_COMPRESSION, RANGE_EXPANSION, RANGE_COMPRESSION, REVERSAL_ZONE]
+        confidence:
+          type: number
+        hurstExponent:
+          type: number
+        volatilityPercentile:
+          type: number
+        adxProxy:
+          type: number
+        bbWidthPercentile:
+          type: number
+        description:
+          type: string
+        tradingBias:
+          type: string
+          enum: [trend_follow, range_trade, reversal, avoid]
+        suggestedTpMultiplier:
+          type: number
+        suggestedSlMultiplier:
+          type: number
+        timestamp:
+          type: number
+      required: [regime, confidence, hurstExponent, volatilityPercentile, adxProxy, bbWidthPercentile, description, tradingBias, suggestedTpMultiplier, suggestedSlMultiplier, timestamp]
+
+    ExpertVote:
+      type: object
+      properties:
+        expertId:
+          type: string
+        expertName:
+          type: string
+        direction:
+          type: string
+          enum: [long, short, neutral]
+        confidence:
+          type: number
+        signal:
+          type: number
+          description: Raw signal from -1 to +1
+        weight:
+          type: number
+          description: Weight in current regime
+        evidence:
+          type: string
+      required: [expertId, expertName, direction, confidence, signal, weight, evidence]
+
+    ExpertVoteList:
+      type: object
+      properties:
+        votes:
+          type: array
+          items:
+            $ref: "#/components/schemas/ExpertVote"
+        regime:
+          type: string
+        totalExperts:
+          type: integer
+        longVotes:
+          type: integer
+        shortVotes:
+          type: integer
+        neutralVotes:
+          type: integer
+        timestamp:
+          type: number
+      required: [votes, regime, totalExperts, longVotes, shortVotes, neutralVotes, timestamp]
+
+    ConsensusResult:
+      type: object
+      properties:
+        direction:
+          type: string
+          enum: [long, short, neutral]
+        weightedSignal:
+          type: number
+          description: Weighted average signal from -1 to +1
+        consensusStrength:
+          type: number
+          description: Agreement strength 0-1
+        disagreementIndex:
+          type: number
+          description: Expert disagreement 0-1 (higher = less reliable)
+        dominantExpert:
+          type: string
+        quorumReached:
+          type: boolean
+          description: True if at least 4 of 7 experts agree
+        timestamp:
+          type: number
+      required: [direction, weightedSignal, consensusStrength, disagreementIndex, dominantExpert, quorumReached, timestamp]
+
+    HistoricalPattern:
+      type: object
+      properties:
+        similarity:
+          type: number
+          description: Cosine similarity 0-1 to current context
+        lookbackIndex:
+          type: integer
+          description: How many bars ago this pattern occurred
+        outcome:
+          type: string
+          enum: [up, down, sideways]
+        returnNext20:
+          type: number
+          description: Actual log return in next 20 bars
+        regime:
+          type: string
+      required: [similarity, lookbackIndex, outcome, returnNext20, regime]
+
+    HistoricalPatternsResult:
+      type: object
+      properties:
+        patterns:
+          type: array
+          items:
+            $ref: "#/components/schemas/HistoricalPattern"
+        patternBias:
+          type: number
+          description: Weighted average return from matching patterns
+        patternConfidence:
+          type: number
+          description: Confidence based on pattern similarity scores
+        historicalEdge:
+          type: string
+          enum: [bullish, bearish, neutral]
+        timestamp:
+          type: number
+      required: [patterns, patternBias, patternConfidence, historicalEdge, timestamp]
+
+    BayesianResult:
+      type: object
+      properties:
+        prior:
+          type: number
+        likelihood:
+          type: number
+        posterior:
+          type: number
+        signalStrength:
+          type: number
+        confidence:
+          type: string
+          enum: [low, medium, high, very_high]
+        timestamp:
+          type: number
+      required: [prior, likelihood, posterior, signalStrength, confidence, timestamp]
+
+    AnomalyResult:
+      type: object
+      properties:
+        hasAnomaly:
+          type: boolean
+        anomalyScore:
+          type: number
+          description: 0=normal, 1=extreme anomaly
+        zScoreAnomaly:
+          type: boolean
+          description: Return z-score > 3 sigma
+        volumeSpike:
+          type: boolean
+        liquidityGap:
+          type: boolean
+        recentZScore:
+          type: number
+        anomalyDescription:
+          type: string
+        reliabilityPenalty:
+          type: number
+          description: Multiplier 0-1 to apply to signal confidence
+        timestamp:
+          type: number
+      required: [hasAnomaly, anomalyScore, zScoreAnomaly, volumeSpike, liquidityGap, recentZScore, anomalyDescription, reliabilityPenalty, timestamp]
+
+    QuantMetrics:
+      type: object
+      properties:
+        sharpeRatio:
+          type: number
+        sortinoRatio:
+          type: number
+        calmarRatio:
+          type: number
+        maxDrawdown:
+          type: number
+        maxDrawdownPct:
+          type: number
+        winRate:
+          type: number
+        profitFactor:
+          type: number
+        avgWin:
+          type: number
+        avgLoss:
+          type: number
+        totalTrades:
+          type: integer
+        currentDrawdown:
+          type: number
+        volatilityAnnualized:
+          type: number
+        timestamp:
+          type: number
+      required: [sharpeRatio, sortinoRatio, calmarRatio, maxDrawdown, maxDrawdownPct, winRate, profitFactor, avgWin, avgLoss, totalTrades, currentDrawdown, volatilityAnnualized, timestamp]
+
+    FeatureVector:
+      type: object
+      properties:
+        momentum5:
+          type: number
+        momentum10:
+          type: number
+        rsi14:
+          type: number
+        volatility10:
+          type: number
+        drawdown:
+          type: number
+        returnMean:
+          type: number
+        returnStd:
+          type: number
+        zScore:
+          type: number
+        timestamp:
+          type: number
+      required: [momentum5, momentum10, rsi14, volatility10, drawdown, returnMean, returnStd, zScore, timestamp]
+
+    TradeQuality:
+      type: object
+      properties:
+        score:
+          type: number
+          description: Quality score 0-100
+        grade:
+          type: string
+          enum: [A, B, C, D, F]
+        rrScore:
+          type: number
+          description: Risk/reward component 0-25
+        regimeAlignmentScore:
+          type: number
+          description: Regime alignment component 0-25
+        expertConsensusScore:
+          type: number
+          description: Expert consensus component 0-25
+        bayesianScore:
+          type: number
+          description: Bayesian confidence component 0-25
+        recommendation:
+          type: string
+        timestamp:
+          type: number
+      required: [score, grade, rrScore, regimeAlignmentScore, expertConsensusScore, bayesianScore, recommendation, timestamp]
+
+    ExpectancyResult:
+      type: object
+      properties:
+        expectancy:
+          type: number
+          description: Mathematical expectancy in pips per trade
+        winRate:
+          type: number
+        avgWinPips:
+          type: number
+        avgLossPips:
+          type: number
+        totalTrades:
+          type: integer
+        projectedMonthlyReturn:
+          type: number
+          description: Expected return over 20 trades
+        kellyFraction:
+          type: number
+          description: Optimal Kelly fraction for position sizing
+        timestamp:
+          type: number
+      required: [expectancy, winRate, avgWinPips, avgLossPips, totalTrades, projectedMonthlyReturn, kellyFraction, timestamp]
+
+    TrapDetectionResult:
+      type: object
+      properties:
+        trapDetected:
+          type: boolean
+        trapType:
+          type: string
+          enum: [bull_trap, bear_trap, fake_breakout, liquidity_grab, none]
+        trapProbability:
+          type: number
+          description: 0-1 probability of current trap condition
+        rsiDivergence:
+          type: boolean
+        priceVelocityAnomaly:
+          type: boolean
+        description:
+          type: string
+        warningLevel:
+          type: string
+          enum: [none, low, medium, high]
+        timestamp:
+          type: number
+      required: [trapDetected, trapType, trapProbability, rsiDivergence, priceVelocityAnomaly, description, warningLevel, timestamp]
+
+    ConfidenceBreakdown:
+      type: object
+      properties:
+        regimeConfidence:
+          type: number
+        expertConsensus:
+          type: number
+        bayesianPosterior:
+          type: number
+        monteCarloProbability:
+          type: number
+        mlPredictionConfidence:
+          type: number
+        historicalPatternStrength:
+          type: number
+        anomalyPenalty:
+          type: number
+        finalConfidence:
+          type: number
+        layers:
+          type: array
+          items:
+            type: object
+            properties:
+              layer:
+                type: integer
+              name:
+                type: string
+              value:
+                type: number
+              weight:
+                type: number
+              contribution:
+                type: number
+            required: [layer, name, value, weight, contribution]
+        timestamp:
+          type: number
+      required: [regimeConfidence, expertConsensus, bayesianPosterior, monteCarloProbability, mlPredictionConfidence, historicalPatternStrength, anomalyPenalty, finalConfidence, layers, timestamp]
+
+    SimulationResult:
+      type: object
+      properties:
+        tpPips:
+          type: number
+        slPips:
+          type: number
+        horizon:
+          type: integer
+        probTakeProfit:
+          type: number
+        probStopLoss:
+          type: number
+        expectedReturn:
+          type: number
+        adjustedExpectancy:
+          type: number
+        riskRewardRatio:
+          type: number
+        kellyFraction:
+          type: number
+        recommendation:
+          type: string
+        timestamp:
+          type: number
+      required: [tpPips, slPips, horizon, probTakeProfit, probStopLoss, expectedReturn, adjustedExpectancy, riskRewardRatio, kellyFraction, recommendation, timestamp]
+
+    ScoreBreakdown:
+      type: object
+      properties:
+        monteCarloProbability:
+          type: number
+        mlConfidence:
+          type: number
+        regimeStrength:
+          type: number
+        priceActionScore:
+          type: number
+        volatilityContext:
+          type: number
+        bayesianPosterior:
+          type: number
+        total:
+          type: number
+      required: [monteCarloProbability, mlConfidence, regimeStrength, priceActionScore, volatilityContext, bayesianPosterior, total]
+
+    TradingSignal:
+      type: object
+      properties:
+        id:
+          type: string
+        direction:
+          type: string
+          enum: [long, short, neutral]
+        entry1:
+          type: number
+        entry2:
+          type: ["number", "null"]
+        takeProfit:
+          type: number
+        stopLoss:
+          type: number
+        tpPips:
+          type: number
+        slPips:
+          type: number
+        riskRewardRatio:
+          type: number
+        score:
+          type: number
+        scoreBreakdown:
+          $ref: "#/components/schemas/ScoreBreakdown"
+        regime:
+          type: string
+        hurstExponent:
+          type: number
+        currentPrice:
+          type: number
+        timestamp:
+          type: number
+        expiresAt:
+          type: number
+      required: [id, direction, entry1, entry2, takeProfit, stopLoss, tpPips, slPips, riskRewardRatio, score, scoreBreakdown, regime, hurstExponent, currentPrice, timestamp, expiresAt]
+
+    AdaptiveSignal:
+      type: object
+      properties:
+        id:
+          type: string
+        direction:
+          type: string
+          enum: [long, short, neutral]
+        entry:
+          type: number
+        takeProfit:
+          type: number
+        stopLoss:
+          type: number
+        tpPips:
+          type: number
+        slPips:
+          type: number
+        expectedMovePips:
+          type: number
+          description: Regime-weighted ATR projection for the signal horizon (Phase 12)
+        riskRewardRatio:
+          type: number
+        finalScore:
+          type: number
+          description: Composite score 0-100 from all 26 layers
+        confidence:
+          type: number
+          description: Final confidence 0-1
+        regime:
+          type: string
+        regimeDetail:
+          $ref: "#/components/schemas/AdaptiveRegime"
+        expertConsensus:
+          $ref: "#/components/schemas/ConsensusResult"
+        bayesian:
+          $ref: "#/components/schemas/BayesianResult"
+        anomaly:
+          $ref: "#/components/schemas/AnomalyResult"
+        quality:
+          $ref: "#/components/schemas/TradeQuality"
+        trap:
+          $ref: "#/components/schemas/TrapDetectionResult"
+        explanation:
+          type: string
+          description: Human-readable explanation of the signal
+        keyFactors:
+          type: array
+          items:
+            type: string
+          description: Top 3 factors driving this signal
+        warnings:
+          type: array
+          items:
+            type: string
+        currentPrice:
+          type: number
+        timestamp:
+          type: number
+        expiresAt:
+          type: number
+      required: [id, direction, entry, takeProfit, stopLoss, tpPips, slPips, expectedMovePips, riskRewardRatio, finalScore, confidence, regime, regimeDetail, expertConsensus, bayesian, anomaly, quality, trap, explanation, keyFactors, warnings, currentPrice, timestamp, expiresAt]
+
+    ProfileSignal:
+      type: object
+      properties:
+        profile:
+          type: string
+          enum: [SCALPER, DAY, SWING, POSITION]
+        timeframe:
+          type: string
+          enum: [M1, M5, M15, H1]
+        direction:
+          type: string
+          enum: [long, short, neutral]
+        entry:
+          type: number
+        takeProfit:
+          type: number
+        stopLoss:
+          type: number
+        tpPips:
+          type: number
+        slPips:
+          type: number
+        riskRewardRatio:
+          type: number
+        score:
+          type: number
+        confidence:
+          type: number
+        regime:
+          type: string
+        isActive:
+          type: boolean
+        requiredBars:
+          type: integer
+        availableBars:
+          type: integer
+        explanation:
+          type: string
+        timestamp:
+          type: number
+      required: [profile, timeframe, direction, entry, takeProfit, stopLoss, tpPips, slPips, riskRewardRatio, score, confidence, regime, isActive, requiredBars, availableBars, explanation, timestamp]
+
+    ProfileSignalResult:
+      type: object
+      properties:
+        scalper:
+          $ref: "#/components/schemas/ProfileSignal"
+        day:
+          $ref: "#/components/schemas/ProfileSignal"
+        swing:
+          $ref: "#/components/schemas/ProfileSignal"
+        position:
+          $ref: "#/components/schemas/ProfileSignal"
+        overallRegime:
+          type: string
+        systemReady:
+          type: boolean
+        timestamp:
+          type: number
+      required: [scalper, day, swing, position, overallRegime, systemReady, timestamp]
+
+    TimeframeSignal:
+      type: object
+      properties:
+        timeframe:
+          type: string
+          enum: [scalper, day, swing, position]
+        direction:
+          type: string
+          enum: [long, short, neutral]
+        entry:
+          type: number
+        takeProfit:
+          type: number
+        stopLoss:
+          type: number
+        tpPips:
+          type: number
+        slPips:
+          type: number
+        riskRewardRatio:
+          type: number
+        score:
+          type: number
+        confidence:
+          type: number
+        regime:
+          type: string
+        hurstExponent:
+          type: number
+        isActive:
+          type: boolean
+        requiredBars:
+          type: integer
+        availableBars:
+          type: integer
+        warmStartFactor:
+          type: number
+        timestamp:
+          type: number
+      required: [timeframe, direction, entry, takeProfit, stopLoss, tpPips, slPips, riskRewardRatio, score, confidence, regime, hurstExponent, isActive, requiredBars, availableBars, warmStartFactor, timestamp]
+
+    MultiSignalResult:
+      type: object
+      properties:
+        scalper:
+          $ref: "#/components/schemas/TimeframeSignal"
+        day:
+          $ref: "#/components/schemas/TimeframeSignal"
+        swing:
+          $ref: "#/components/schemas/TimeframeSignal"
+        position:
+          $ref: "#/components/schemas/TimeframeSignal"
+        h1Trend:
+          type: string
+          enum: [bullish, bearish, neutral]
+        systemReady:
+          type: boolean
+        warmStartFactor:
+          type: number
+        timestamp:
+          type: number
+      required: [scalper, day, swing, position, h1Trend, systemReady, warmStartFactor, timestamp]
+
+    PerformanceMetrics:
+      type: object
+      properties:
+        totalSignals:
+          type: integer
+        resolvedSignals:
+          type: integer
+        winRate:
+          type: number
+        avgScore:
+          type: number
+        avgRR:
+          type: number
+        sharpeRatio:
+          type: number
+        sortinoRatio:
+          type: number
+        maxDrawdown:
+          type: number
+        profitFactor:
+          type: number
+        expectancy:
+          type: number
+        byTimeframe:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              total:
+                type: integer
+              winRate:
+                type: number
+              avgScore:
+                type: number
+            required: [total, winRate, avgScore]
+        byDirection:
+          type: object
+          properties:
+            long:
+              type: object
+              properties:
+                total:
+                  type: integer
+                winRate:
+                  type: number
+              required: [total, winRate]
+            short:
+              type: object
+              properties:
+                total:
+                  type: integer
+                winRate:
+                  type: number
+              required: [total, winRate]
+          required: [long, short]
+        timestamp:
+          type: number
+      required: [totalSignals, resolvedSignals, winRate, avgScore, avgRR, sharpeRatio, sortinoRatio, maxDrawdown, profitFactor, expectancy, byTimeframe, byDirection, timestamp]
+
+    ExpertRanking:
+      type: object
+      properties:
+        rank:
+          type: integer
+        expertId:
+          type: string
+        expertName:
+          type: string
+        accuracy:
+          type: number
+        precision:
+          type: number
+        totalVotes:
+          type: integer
+        correctVotes:
+          type: integer
+        currentWeight:
+          type: number
+        bestRegime:
+          type: string
+        worstRegime:
+          type: string
+      required: [rank, expertId, expertName, accuracy, precision, totalVotes, correctVotes, currentWeight, bestRegime, worstRegime]
+
+    ExpertRankingList:
+      type: object
+      properties:
+        rankings:
+          type: array
+          items:
+            $ref: "#/components/schemas/ExpertRanking"
+        topExpert:
+          type: string
+        lastUpdated:
+          type: number
+        timestamp:
+          type: number
+      required: [rankings, topExpert, lastUpdated, timestamp]
+
+    RegimePerformanceStat:
+      type: object
+      properties:
+        regime:
+          type: string
+        totalSignals:
+          type: integer
+        winRate:
+          type: number
+        avgReturn:
+          type: number
+        avgScore:
+          type: number
+        tpHits:
+          type: integer
+        slHits:
+          type: integer
+        bestExpert:
+          type: string
+      required: [regime, totalSignals, winRate, avgReturn, avgScore, tpHits, slHits, bestExpert]
+
+    RegimePerformanceList:
+      type: object
+      properties:
+        regimes:
+          type: array
+          items:
+            $ref: "#/components/schemas/RegimePerformanceStat"
+        currentRegime:
+          type: string
+        bestRegime:
+          type: string
+        timestamp:
+          type: number
+      required: [regimes, currentRegime, bestRegime, timestamp]
+
+    SignalRecord:
+      type: object
+      properties:
+        id:
+          type: string
+        direction:
+          type: string
+          enum: [long, short, neutral]
+        score:
+          type: number
+        entry1:
+          type: number
+        takeProfit:
+          type: number
+        stopLoss:
+          type: number
+        regime:
+          type: string
+        timestamp:
+          type: number
+        expiresAt:
+          type: number
+        timeframe:
+          type: string
+          enum: [scalper, day, swing, position, composite]
+        outcome:
+          type: string
+          enum: [pending, tp_hit, sl_hit, expired]
+      required: [id, direction, score, entry1, takeProfit, stopLoss, regime, timestamp, expiresAt, timeframe, outcome]
+
+    SignalSummary:
+      type: object
+      properties:
+        totalSignals:
+          type: integer
+        pendingSignals:
+          type: integer
+        tpHits:
+          type: integer
+        slHits:
+          type: integer
+        winRate:
+          type: number
+        avgScore:
+          type: number
+        longSignals:
+          type: integer
+        shortSignals:
+          type: integer
+        neutralSignals:
+          type: integer
+      required: [totalSignals, pendingSignals, tpHits, slHits, winRate, avgScore, longSignals, shortSignals, neutralSignals]
+
+    SystemStatus:
+      type: object
+      properties:
+        bootstrapped:
+          type: boolean
+        m1Bars:
+          type: integer
+        m5Bars:
+          type: integer
+        m15Bars:
+          type: integer
+        h1Bars:
+          type: integer
+        tickCount:
+          type: integer
+        scalperActive:
+          type: boolean
+        dayTraderActive:
+          type: boolean
+        swingTraderActive:
+          type: boolean
+        positionTraderActive:
+          type: boolean
+        warmStartFactor:
+          type: number
+        uptimeSeconds:
+          type: integer
+        timestamp:
+          type: number
+      required: [bootstrapped, m1Bars, m5Bars, m15Bars, h1Bars, tickCount, scalperActive, dayTraderActive, swingTraderActive, positionTraderActive, warmStartFactor, uptimeSeconds, timestamp]
