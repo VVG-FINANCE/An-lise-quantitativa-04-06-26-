@@ -32,28 +32,36 @@ function sampleReturn(returns: number[], rng: () => number): number {
   return returns[idx];
 }
 
-// Phase 8: Build a regime-conditional return pool.
-// Trending regimes use returns with strong directional bias (top/bottom quartile momentum).
-// Mean-reverting regimes exclude outliers. This prevents global MC from mixing all regimes.
+// Phase 8 (Consolidated): Regime-conditional return pool.
+// CRITICAL FIX: The original RANGE_COMPRESSION filter (|r| <= q75) kept only the SMALLEST
+// returns, making TP unreachable (P(TP) → 0). Fix: use above-median filter for TRENDING
+// and only strip the extreme top-5% outliers for RANGE to preserve realistic path reach.
 function buildRegimePool(returns: number[], regime?: string): number[] {
   if (!regime || returns.length < 40) return returns;
 
   const sortedAbs = [...returns].sort((a, b) => Math.abs(a) - Math.abs(b));
+  const q50 = sortedAbs[Math.floor(sortedAbs.length * 0.50)]; // median absolute return
   const q75 = sortedAbs[Math.floor(sortedAbs.length * 0.75)];
-  const q25 = sortedAbs[Math.floor(sortedAbs.length * 0.25)];
+  const q95 = sortedAbs[Math.floor(sortedAbs.length * 0.95)];
 
-  if (regime === "TRENDING_EXPANSION" || regime === "trending") {
-    // Keep large-magnitude returns — momentum environment
-    const pool = returns.filter((r) => Math.abs(r) >= q25);
+  if (regime === "TRENDING_EXPANSION" || regime === "trending" || regime === "TRENDING_COMPRESSION") {
+    // Keep above-median-magnitude returns — sustained directional moves dominate trending environments
+    const pool = returns.filter((r) => Math.abs(r) >= q50);
     return pool.length >= 10 ? pool : returns;
   }
   if (regime === "RANGE_COMPRESSION" || regime === "mean_reverting") {
-    // Exclude extreme outliers — mean-reverting environment
-    const pool = returns.filter((r) => Math.abs(r) <= q75);
+    // Exclude only extreme outliers (top 5%) — preserves realistic TP reach while
+    // reducing the influence of black-swan spikes in a consolidation environment.
+    // Previous bug: kept only |r| <= q75 which made P(TP) = 0 for any TP > 5 pips.
+    const pool = returns.filter((r) => Math.abs(r) <= q95);
     return pool.length >= 10 ? pool : returns;
   }
+  if (regime === "RANGE_EXPANSION") {
+    // Full pool — range expansion has mixed-magnitude returns, no filtering needed
+    return returns;
+  }
   if (regime === "REVERSAL_ZONE") {
-    // Keep extreme returns only — reversal environment is spike-driven
+    // Keep extreme returns only — reversal environment is spike-driven (unchanged)
     const pool = returns.filter((r) => Math.abs(r) >= q75);
     return pool.length >= 10 ? pool : returns;
   }

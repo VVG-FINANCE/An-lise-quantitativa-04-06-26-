@@ -5,7 +5,7 @@ import { computeBayesian } from "./analysisEngine";
 import { computeVolatilityAnalysis } from "./analysisEngine";
 import { detectTrap } from "./trapDetectionEngine";
 import { runMonteCarlo } from "./montecarlo";
-import { getLogReturns, getCandles } from "./priceBuffer";
+import { getLogReturns, getCandles, getLatestPrice } from "./priceBuffer";
 
 export interface TradeQuality {
   score: number;
@@ -47,11 +47,8 @@ export function computeTradeQuality(
   const rr = slPips > 0 ? tpPips / slPips : 1;
   const rrScore = Math.min(25, (rr >= 2.0 ? 25 : rr >= 1.5 ? 20 : rr >= 1.0 ? 12 : 6));
 
-  // regimeFit: true only when regime supports trading (not "avoid").
-  // At this point direction is already narrowed to "long" | "short" by the neutral guard above.
   const regimeFit = regime.tradingBias !== "avoid";
   const volatilityFit = vol.regime !== "extreme";
-  // Scale regime bonus by actual regime confidence — not just a binary on/off
   const regimeAlignmentScore = Math.round(
     regime.confidence * 15 +
     (regimeFit ? regime.confidence * 7 : 0) +
@@ -75,12 +72,16 @@ export function computeTradeQuality(
   // -40 pts: no quorum
   if (!consensus.quorumReached) penalty += 40;
 
-  // -30 pts: MC P(TP) < 50%
+  // -30 pts: MC P(TP) < 50% — Consolidated: now passes regime for correct pool sampling
   const { returns } = getLogReturns();
   const candles = getCandles();
   if (returns.length >= 20 && candles.length > 0) {
     const mc = runMonteCarlo(returns, candles[candles.length - 1].close, {
-      tpPips, slPips, horizon: 20, paths: 200,
+      tpPips,
+      slPips,
+      horizon: 20,
+      paths: 200,
+      regime: regime.regime, // Consolidated: pass regime to MC for correct pool
     });
     if (mc.probTakeProfit < 0.5) penalty += 30;
   }
@@ -98,6 +99,18 @@ export function computeTradeQuality(
     (regime.tradingBias === "range_trade" && regime.confidence > 0.7) ||
     (!regimeFit && regime.confidence > 0.6);
   if (regimeIncompatible) penalty += 30;
+
+  // Consolidated: spread penalty — wide spread reduces expected value of the trade.
+  // Asian session spread can reach 4 pips; anything > 1 pip reduces quality.
+  const priceData = getLatestPrice();
+  if (priceData) {
+    const spreadPips = priceData.spread / 0.0001;
+    const spreadCostRatio = spreadPips / Math.max(1, tpPips);
+    if (spreadCostRatio > 0.1) {
+      // Spread > 10% of TP → penalize proportionally (up to -15 pts at 25%+)
+      penalty += Math.round(Math.min(15, (spreadCostRatio - 0.1) * 100));
+    }
+  }
 
   const score = Math.min(100, Math.max(0, raw - penalty));
 

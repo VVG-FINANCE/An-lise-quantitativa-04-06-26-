@@ -164,7 +164,8 @@ function hurstExpert(returns: number[], regime: AdaptiveRegimeType, weight: numb
   let direction: "long" | "short" | "neutral" = "neutral";
   let evidence = "";
 
-  if (H > 0.55) {
+  // Consolidated Phase 10: threshold raised from 0.55 → 0.60 to match marketRegimeEngine
+  if (H > 0.60) {
     signal = Math.sign(mom) * (H - 0.5) * 2;
     direction = signal > 0 ? "long" : signal < 0 ? "short" : "neutral";
     evidence = `H=${H.toFixed(3)} (trending) — follow momentum direction`;
@@ -173,7 +174,7 @@ function hurstExpert(returns: number[], regime: AdaptiveRegimeType, weight: numb
     direction = signal > 0 ? "long" : signal < 0 ? "short" : "neutral";
     evidence = `H=${H.toFixed(3)} (mean-reverting) — fade recent move`;
   } else {
-    evidence = `H=${H.toFixed(3)} — random walk, no edge`;
+    evidence = `H=${H.toFixed(3)} — neutral zone (0.45–0.60), no edge`;
   }
 
   return {
@@ -247,11 +248,21 @@ function monteCarloExpert(
       evidence: "Insufficient data",
     };
   }
+  // Consolidated: pass regime for correct pool sampling + use regime-adaptive horizon.
+  // Fixed 20-bar horizon was too short for EUR/USD M1 (expected move ~2.2 pips vs 15p TP).
+  // Regime-adaptive horizon makes MC probabilities statistically meaningful.
+  const mcHorizon =
+    regime === "TRENDING_EXPANSION" ? 60 :
+    regime === "TRENDING_COMPRESSION" ? 80 :
+    regime === "RANGE_EXPANSION" ? 90 :
+    regime === "REVERSAL_ZONE" ? 50 :
+    120; // RANGE_COMPRESSION — slowest, needs more bars to reach TP
   const mc = runMonteCarlo(returns, currentPrice, {
     tpPips,
     slPips,
-    horizon: 20,
-    paths: 500,
+    horizon: mcHorizon,
+    paths: 400,
+    regime,
   });
   const edge = mc.probTakeProfit - mc.probStopLoss;
   const signal = Math.max(-1, Math.min(1, edge * 3));

@@ -1,4 +1,4 @@
-import { getLogReturns, getLatestPrice } from "./priceBuffer";
+import { getLogReturns, getLatestPrice, getCandles } from "./priceBuffer";
 import { computeHurst } from "./hurst";
 import { runMonteCarlo } from "./montecarlo";
 import {
@@ -298,9 +298,18 @@ export function generateSignal(): TradingSignal {
 /**
  * Called on every live price tick. Resolves pending signals whose
  * TP, SL, or expiry has been reached.
+ *
+ * Consolidated: uses the most recent candle's high/low to capture intrabar
+ * TP/SL hits that would be missed if checking only the poll-time spot price.
  */
 export function updatePendingOutcomes(currentPrice: number): void {
   const now = Date.now();
+  const candles = getCandles();
+  const lastCandle = candles.length > 0 ? candles[candles.length - 1] : null;
+
+  // Use the union of spot price and last bar's high/low for maximum hit coverage
+  const high = lastCandle ? Math.max(currentPrice, lastCandle.high) : currentPrice;
+  const low  = lastCandle ? Math.min(currentPrice, lastCandle.low)  : currentPrice;
 
   for (const record of signalHistory) {
     if (record.outcome !== "pending") continue;
@@ -313,24 +322,24 @@ export function updatePendingOutcomes(currentPrice: number): void {
     }
 
     if (record.direction === "long") {
-      if (currentPrice >= record.takeProfit) {
+      if (high >= record.takeProfit) {
         record.outcome = "tp_hit";
         updateWinRate(true);
-        logger.info({ id: record.id, price: currentPrice, tp: record.takeProfit }, "TP hit (long)");
-      } else if (currentPrice <= record.stopLoss) {
+        logger.info({ id: record.id, high, tp: record.takeProfit }, "TP hit (long, candle high)");
+      } else if (low <= record.stopLoss) {
         record.outcome = "sl_hit";
         updateWinRate(false);
-        logger.info({ id: record.id, price: currentPrice, sl: record.stopLoss }, "SL hit (long)");
+        logger.info({ id: record.id, low, sl: record.stopLoss }, "SL hit (long, candle low)");
       }
     } else if (record.direction === "short") {
-      if (currentPrice <= record.takeProfit) {
+      if (low <= record.takeProfit) {
         record.outcome = "tp_hit";
         updateWinRate(true);
-        logger.info({ id: record.id, price: currentPrice, tp: record.takeProfit }, "TP hit (short)");
-      } else if (currentPrice >= record.stopLoss) {
+        logger.info({ id: record.id, low, tp: record.takeProfit }, "TP hit (short, candle low)");
+      } else if (high >= record.stopLoss) {
         record.outcome = "sl_hit";
         updateWinRate(false);
-        logger.info({ id: record.id, price: currentPrice, sl: record.stopLoss }, "SL hit (short)");
+        logger.info({ id: record.id, high, sl: record.stopLoss }, "SL hit (short, candle high)");
       }
     }
   }

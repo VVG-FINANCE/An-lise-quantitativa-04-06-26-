@@ -1,0 +1,456 @@
+MISSÃO CRÍTICA — CONSOLIDAÇÃO INSTITUCIONAL DEFINITIVA
+
+ATENÇÃO:
+
+A auditoria institucional já foi executada.
+
+Agora sua missão é:
+
+1. Corrigir todos os problemas encontrados.
+2. Integrar todos os módulos.
+3. Eliminar inconsistências.
+4. Garantir coerência matemática.
+5. Garantir coerência estatística.
+6. Garantir reconstrução completa após hibernação.
+7. Garantir que todos os motores participem efetivamente das decisões.
+
+======================================================================
+REGRA MÁXIMA
+======================================================================
+
+Não adicionar funcionalidades cosméticas.
+
+Não criar gráficos.
+
+Não criar telas.
+
+Não criar componentes visuais.
+
+Não criar indicadores decorativos.
+
+Não implementar recursos apenas para exibição.
+
+Prioridade absoluta:
+
+Precisão
+↓
+Consistência
+↓
+Robustez
+↓
+Reconstrução
+↓
+Performance
+↓
+Interface
+
+======================================================================
+FASE 1 — CORRIGIR TODOS OS PROBLEMAS IDENTIFICADOS
+======================================================================
+
+Utilizar o relatório da auditoria anterior.
+
+Para cada problema identificado:
+
+1. Corrigir.
+2. Validar.
+3. Confirmar integração.
+
+Nenhum problema pode permanecer apenas parcialmente corrigido.
+
+======================================================================
+FASE 2 — CONSOLIDAR O HISTORICAL REPLAY
+======================================================================
+
+Garantir que:
+
+10000 Candles
+↓
+Historical Replay
+↓
+Reconstrução de Sinais
+↓
+Reconstrução de Resultados
+↓
+Reconstrução de Performance
+↓
+Reconstrução do Ranking dos Experts
+↓
+Reconstrução do Machine Learning
+↓
+Reconstrução do Consenso
+
+funcione integralmente.
+
+Objetivo:
+
+O sistema deve renascer completamente após qualquer reinicialização.
+
+Nenhuma estatística crítica deve depender de memória RAM.
+
+======================================================================
+FASE 3 — GARANTIR APROVEITAMENTO TOTAL DOS 10000 CANDLES
+======================================================================
+
+Todo candle carregado deve gerar valor.
+
+Eliminar:
+
+- desperdício
+- processamento morto
+- cálculos redundantes
+- dados ignorados
+
+Validar que os candles alimentam:
+
+- Indicadores
+- Experts
+- Regimes
+- Monte Carlo
+- Bayesian
+- Machine Learning
+- Historical Replay
+- Pattern Matching
+
+======================================================================
+FASE 4 — CONSOLIDAR O MARKET TREND ENGINE
+======================================================================
+
+Garantir que:
+
+Trend Engine
+
+influencie efetivamente:
+
+- consenso
+- score
+- trade quality
+- targets
+- sinais
+
+Não permitir que seja apenas visual.
+
+O sistema deve distinguir claramente:
+
+Regime
+
+e
+
+Tendência
+
+como conceitos independentes.
+
+======================================================================
+FASE 5 — CONSOLIDAR O STRICT QUORUM
+======================================================================
+
+Implementar proteção absoluta.
+
+Quando:
+
+quorumReached == false
+
+forçar:
+
+direction = NEUTRAL
+
+score = 0
+
+signal = blocked
+
+Nenhum módulo pode contornar esta regra.
+
+======================================================================
+FASE 6 — CONSOLIDAR O MONTE CARLO CONDICIONAL
+======================================================================
+
+Garantir que:
+
+TRENDING_EXPANSION
+
+utilize apenas amostras compatíveis.
+
+RANGE_COMPRESSION
+
+utilize apenas amostras compatíveis.
+
+REVERSAL_ZONE
+
+utilize apenas amostras compatíveis.
+
+Não misturar regimes.
+
+Validar estatisticamente.
+
+======================================================================
+FASE 7 — CONSOLIDAR O ADAPTIVE TARGET ENGINE
+======================================================================
+
+Eliminar qualquer dependência de TP fixo.
+
+Os alvos devem depender de:
+
+- ATR
+- Volatilidade
+- Tendência
+- Regime
+- Hurst
+- Momentum
+- Estrutura
+- Monte Carlo
+- Bayesian
+- MultiTF
+
+Validar que o sistema consegue identificar oportunidades de:
+
+5 pips
+10 pips
+20 pips
+50 pips
+100 pips
+200+ pips
+
+quando houver evidência estatística suficiente.
+
+======================================================================
+FASE 8 — REENGENHARIA DOS TRADES EXPIRADOS
+======================================================================
+
+Eliminar expiração fixa.
+
+Proibido utilizar:
+
+expireAfter = X candles
+
+Implementar:
+
+AdaptiveExpirationEngine
+
+Baseado em:
+
+- ATR
+- Volatilidade
+- Regime
+- Tendência
+- Hurst
+- Momentum
+- Perfil Operacional
+- ExpectedMovePips
+
+======================================================================
+CLASSIFICAÇÃO OFICIAL
+======================================================================
+
+Todo trade deve possuir apenas um dos estados:
+
+TP_HIT
+
+SL_HIT
+
+OPEN_UNRESOLVED
+
+EXPIRED_STATISTICALLY
+
+======================================================================
+REGRAS
+======================================================================
+
+OPEN_UNRESOLVED
+
+Quando o histórico disponível não permite determinar o resultado.
+
+EXPIRED_STATISTICALLY
+
+Quando o trade excede sua vida útil estatística calculada dinamicamente.
+
+======================================================================
+VALIDAÇÃO DOS EXPIRADOS
+======================================================================
+
+Reduzir drasticamente expirações artificiais.
+
+Garantir que:
+
+Trades válidos não sejam encerrados prematuramente.
+
+Verificar impacto em:
+
+- Win Rate
+- Profit Factor
+- Expectancy
+- Sharpe
+- Sortino
+- Calmar
+
+======================================================================
+FASE 9 — CONSOLIDAR O DYNAMIC SPREAD
+======================================================================
+
+Garantir que o spread participe efetivamente de:
+
+- Kelly
+- Expectancy
+- Monte Carlo
+- Trade Quality
+- Targets
+- Score Final
+
+Não permitir spread apenas visual.
+
+======================================================================
+FASE 10 — CONSOLIDAR O MACHINE LEARNING
+======================================================================
+
+Garantir:
+
+resetModel()
+↓
+trainModel()
+
+em todos os ciclos.
+
+Validar:
+
+- dataset utilizado
+- features utilizadas
+- influência real nos sinais
+
+Se não estiver influenciando decisões:
+
+corrigir.
+
+======================================================================
+FASE 11 — CONSOLIDAR AS MÉTRICAS OPERACIONAIS
+======================================================================
+
+Sharpe
+
+Sortino
+
+Calmar
+
+devem utilizar exclusivamente:
+
+- trades encerrados
+- curva de capital
+- resultados reais
+
+Proibido utilizar candles diretamente.
+
+Validar matematicamente.
+
+======================================================================
+FASE 12 — TRADE QUALITY ENGINE
+======================================================================
+
+Garantir penalizações corretas.
+
+Sem Quórum:
+-40
+
+Monte Carlo Negativo:
+-30
+
+Bayesian < 50%:
+-20
+
+Trap Detection:
+-50
+
+Regime Incompatível:
+-30
+
+Validar influência real no score final.
+
+======================================================================
+FASE 13 — INTEGRAÇÃO TOTAL
+======================================================================
+
+Validar o fluxo completo:
+
+Binance
+↓
+10000 Candles
+↓
+Indicadores
+↓
+Experts
+↓
+Regime
+↓
+Trend Engine
+↓
+Monte Carlo
+↓
+Bayesian
+↓
+Machine Learning
+↓
+Consensus
+↓
+Trade Quality
+↓
+Adaptive Target
+↓
+Adaptive Expiration
+↓
+Sinal Final
+
+Nenhuma etapa pode estar desconectada.
+
+======================================================================
+FASE 14 — TESTE DE SOBREVIVÊNCIA
+======================================================================
+
+Simular:
+
+Inicialização
+↓
+Carregamento dos 10000 candles
+↓
+Reconstrução
+↓
+Geração de sinais
+↓
+Hibernação
+↓
+Nova inicialização
+↓
+Reconstrução completa
+
+Confirmar que:
+
+- performance é preservada
+- estatísticas são reconstruídas
+- ranking dos experts é reconstruído
+- machine learning é reconstruído
+- consenso é reconstruído
+
+======================================================================
+FASE 15 — CERTIFICAÇÃO FINAL
+======================================================================
+
+Somente considerar a tarefa concluída após apresentar:
+
+1. Problemas corrigidos.
+2. Arquivos modificados.
+3. Justificativa técnica.
+4. Evidências de funcionamento.
+5. Testes executados.
+6. Resultado dos testes.
+
+Emitir nota final para:
+
+Arquitetura
+Precisão Estatística
+Qualidade dos Sinais
+Reconstrução Pós-Hibernação
+Robustez Geral
+
+Nota final do projeto:
+
+0 a 10
+
+Objetivo esperado:
+
+Sistema quantitativo robusto, coerente, reconstruível após hibernação, capaz de identificar oportunidades reais e produzir sinais consistentes mesmo operando sobre infraestrutura limitada do Replit Free.

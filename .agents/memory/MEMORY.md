@@ -1,2 +1,8 @@
 - [QuantFX Architecture](quantfx-arch.md) — full-stack forex simulator: Express API (port 8080, /api) + React/Vite dashboard (port 22059, /)
 - [Phase Fixes Applied](quantfx-phases.md) — all 14 phase fixes applied and passing typecheck; key decisions and gotchas
+- [MC pool regime fix](mc-pool-regime-fix.md) — RANGE_COMPRESSION must use q95 (not q75) or P(TP)→0 for any TP>5 pips
+- [MC horizon M1 EUR/USD](mc-horizon-m1.md) — fixed 20-bar horizon gives P(TP)≈0; use adaptive horizon matching signal expiry
+- [Replay regime classification](replay-regime.md) — hardcoded "REPLAY" regime is audit-fail; always compute simpleReplayRegime() per candle window
+- [Adaptive expiry formula](adaptive-expiry.md) — expiryMs = clamp(30,480, tpPips/atrPips * 20 * regimeFactor) * 60000
+- [Hurst threshold consistency](hurst-threshold.md) — all engines must use H>0.60 for trending (Phase 10 canon); H>0.55 causes false trending signals
+- [MarketTrend veto](market-trend-veto.md) — computeMarketTrend() must be called in adaptiveSignalEngine; trendStrength>0.75 + opposed → force neutral

@@ -1,0 +1,390 @@
+MISSÃO CRÍTICA — AUDITORIA INSTITUCIONAL DEFINITIVA
+
+ATENÇÃO:
+
+NÃO criar funcionalidades novas.
+
+NÃO criar gráficos.
+
+NÃO criar páginas.
+
+NÃO criar componentes.
+
+NÃO criar indicadores.
+
+NÃO alterar layout.
+
+NÃO alterar UX.
+
+NÃO otimizar visual.
+
+NÃO implementar melhorias cosméticas.
+
+Seu único objetivo é descobrir a verdade sobre o estado atual do sistema.
+
+======================================================================
+OBJETIVO
+======================================================================
+
+Preciso saber exatamente:
+
+- O que funciona.
+- O que não funciona.
+- O que funciona parcialmente.
+- O que está desconectado.
+- O que foi implementado mas não influencia decisões.
+- O que foi implementado mas não está sendo utilizado.
+
+Não assuma.
+
+Não deduza.
+
+Não responda teoricamente.
+
+Comprove tecnicamente.
+
+======================================================================
+FASE 1 — INVENTÁRIO COMPLETO DO SISTEMA
+======================================================================
+
+Mapear toda a arquitetura.
+
+Listar:
+
+- Engines
+- Serviços
+- Experts
+- Indicadores
+- Módulos de ML
+- Bayesian
+- Monte Carlo
+- Regimes
+- Pattern Matching
+- Sinais
+- Dashboard
+- APIs
+
+Para cada item informar:
+
+IMPLEMENTADO
+PARCIALMENTE IMPLEMENTADO
+NÃO IMPLEMENTADO
+
+======================================================================
+FASE 2 — AUDITORIA DOS 10000 CANDLES
+======================================================================
+
+Demonstrar exatamente como os 10000 candles são utilizados.
+
+Responder:
+
+Os 10000 candles alimentam:
+
+- Indicadores?
+- Experts?
+- Regimes?
+- Monte Carlo?
+- Bayesian?
+- Machine Learning?
+- Pattern Matching?
+- Historical Replay?
+
+Mostrar o fluxo real.
+
+Indicar quantos candles cada engine utiliza.
+
+Detectar:
+
+- desperdício
+- duplicação
+- processamento morto
+- dados ignorados
+
+======================================================================
+FASE 3 — AUDITORIA DO HISTORICAL REPLAY
+======================================================================
+
+Comprovar que o Historical Replay existe e funciona.
+
+Demonstrar:
+
+- Quantidade de sinais reconstruídos.
+- Quantidade de TP.
+- Quantidade de SL.
+- Quantidade de expirados.
+
+Apresentar exemplos reais.
+
+Não aceitar geração sintética.
+
+Não aceitar mock.
+
+Não aceitar placeholders.
+
+Comprovar que os sinais foram reconstruídos usando os candles históricos.
+
+======================================================================
+FASE 4 — AUDITORIA DO MARKET TREND ENGINE
+======================================================================
+
+Comprovar que o MarketTrendEngine influencia decisões.
+
+Demonstrar:
+
+- tendência atual
+- score atual
+- critérios utilizados
+
+Mostrar:
+
+STRONG_BULLISH
+BULLISH
+NEUTRAL
+BEARISH
+STRONG_BEARISH
+
+Confirmar que não é apenas um elemento visual.
+
+======================================================================
+FASE 5 — AUDITORIA DO STRICT QUORUM
+======================================================================
+
+Executar teste.
+
+Criar cenário:
+
+quorumReached = false
+
+Confirmar:
+
+direction = NEUTRAL
+
+Demonstrar que nenhum sinal consegue escapar do bloqueio.
+
+======================================================================
+FASE 6 — AUDITORIA DO MONTE CARLO
+======================================================================
+
+Comprovar que Monte Carlo é condicionado ao regime.
+
+Mostrar:
+
+RANGE_COMPRESSION
+
+↓
+
+quais candles entram na amostra
+
+TRENDING_EXPANSION
+
+↓
+
+quais candles entram na amostra
+
+REVERSAL_ZONE
+
+↓
+
+quais candles entram na amostra
+
+Confirmar que os regimes não são misturados.
+
+======================================================================
+FASE 7 — AUDITORIA DO ADAPTIVE TARGET ENGINE
+======================================================================
+
+Comprovar que o sistema consegue projetar movimentos:
+
+5 pips
+20 pips
+50 pips
+100+ pips
+
+quando houver evidência estatística.
+
+Demonstrar exemplos reais.
+
+Mostrar:
+
+expectedMovePips
+
+TP projetado
+
+SL projetado
+
+======================================================================
+FASE 8 — AUDITORIA DO DYNAMIC SPREAD
+======================================================================
+
+Mostrar:
+
+Spread atual.
+
+Spread médio.
+
+Spread máximo.
+
+Demonstrar que influencia:
+
+- Kelly
+- Expectancy
+- Monte Carlo
+- Trade Quality
+- Targets
+
+Se estiver apenas sendo exibido:
+
+identificar.
+
+======================================================================
+FASE 9 — AUDITORIA DOS TRADES EXPIRADOS
+======================================================================
+
+Responder:
+
+- Quantos trades expiraram?
+- Qual percentual expirou?
+- Qual perfil gera mais expirados?
+- Qual regime gera mais expirados?
+
+Analisar:
+
+- distância do TP
+- distância do SL
+- lucro latente
+- prejuízo latente
+
+Responder:
+
+Dos expirados:
+
+- Quantos estavam positivos?
+- Quantos estavam negativos?
+- Quantos estavam próximos do TP?
+- Quantos estavam próximos do SL?
+
+======================================================================
+FASE 10 — AUDITORIA DAS MÉTRICAS
+======================================================================
+
+Comprovar matematicamente:
+
+Sharpe
+
+Sortino
+
+Calmar
+
+Mostrar:
+
+- quais trades foram utilizados
+- quais retornos foram utilizados
+
+Confirmar:
+
+Nenhum candle participa diretamente.
+
+======================================================================
+FASE 11 — AUDITORIA DO MACHINE LEARNING
+======================================================================
+
+Comprovar:
+
+- quantidade de amostras
+- método de treinamento
+- método de validação
+- método de reset
+
+Demonstrar:
+
+O modelo realmente influencia decisões?
+
+Ou apenas gera números exibidos?
+
+======================================================================
+FASE 12 — AUDITORIA DO FLUXO COMPLETO
+======================================================================
+
+Demonstrar o caminho completo:
+
+Binance
+↓
+10000 Candles
+↓
+Indicadores
+↓
+Experts
+↓
+Regime
+↓
+Trend Engine
+↓
+Monte Carlo
+↓
+Bayesian
+↓
+Machine Learning
+↓
+Consensus
+↓
+Trade Quality
+↓
+Adaptive Target
+↓
+Sinal Final
+
+Nenhuma etapa pode estar desconectada.
+
+======================================================================
+FASE 13 — DETECÇÃO DE GARGALOS
+======================================================================
+
+Detectar:
+
+- código morto
+- engines não utilizadas
+- loops redundantes
+- cálculos duplicados
+- reconstruções desnecessárias
+- desperdício de CPU
+- desperdício de memória
+
+Não corrigir.
+
+Apenas identificar.
+
+======================================================================
+FASE 14 — RELATÓRIO FINAL
+======================================================================
+
+Apresentar:
+
+1. O que funciona plenamente.
+2. O que funciona parcialmente.
+3. O que não funciona.
+4. O que está desconectado.
+5. O que está simulando comportamento.
+6. O que está produzindo resultados reais.
+7. O que precisa ser corrigido.
+
+Dar nota de maturidade:
+
+Arquitetura
+Qualidade Estatística
+Robustez
+Reconstrução Pós-Hibernação
+Confiabilidade dos Sinais
+
+Nota final:
+
+0 a 10
+
+IMPORTANTE:
+
+NÃO realizar correções.
+
+NÃO implementar melhorias.
+
+NÃO criar funcionalidades.
+
+Somente descobrir a verdade sobre o estado atual do sistema e apresentar evidências técnicas.
