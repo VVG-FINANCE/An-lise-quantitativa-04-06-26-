@@ -1,0 +1,322 @@
+MISSÃO CRÍTICA — AUDITORIA DE VALIDAÇÃO FINAL
+
+ATENÇÃO:
+
+NÃO implementar funcionalidades.
+
+NÃO corrigir código.
+
+NÃO criar componentes.
+
+NÃO criar gráficos.
+
+NÃO criar páginas.
+
+NÃO criar APIs.
+
+NÃO alterar arquivos.
+
+NÃO reiniciar serviços sem necessidade absoluta.
+
+NÃO executar refatorações.
+
+Seu único objetivo é VALIDAR o estado atual do sistema e provar tecnicamente se as correções realizadas realmente funcionam.
+
+======================================================================
+OBJETIVO
+
+Determinar com evidências:
+
+1. O que realmente está funcionando.
+2. O que aparentemente funciona mas possui falhas ocultas.
+3. O que continua desconectado.
+4. O que continua desperdiçando processamento.
+5. O que continua comprometendo a confiabilidade dos sinais.
+
+Não assumir.
+
+Não deduzir.
+
+Não responder teoricamente.
+
+Comprovar utilizando dados reais do sistema.
+
+======================================================================
+FASE 1 — AUDITORIA DOS 10000 CANDLES
+
+Mapear exatamente o uso dos 10000 candles.
+
+Para cada engine informar:
+
+- Quantos candles utiliza.
+- Como utiliza.
+- Qual percentual do histórico utiliza.
+- Qual percentual descarta.
+
+Tabela obrigatória:
+
+Engine
+Candles Utilizados
+Candles Ignorados
+Finalidade
+
+Analisar:
+
+- Indicadores
+- Experts
+- Regimes
+- Monte Carlo
+- Bayesian
+- Machine Learning
+- Historical Replay
+- Pattern Matching
+- Trend Engine
+- Adaptive Targets
+
+Responder:
+
+Os 10000 candles estão sendo plenamente explorados?
+
+Ou apenas parte deles gera valor?
+
+Apresentar percentual real de aproveitamento.
+
+======================================================================
+FASE 2 — AUDITORIA DO HISTORICAL REPLAY
+
+Provar que o Historical Replay é realmente institucional.
+
+Demonstrar:
+
+O replay reconstrói:
+
+Experts
+↓
+Consensus
+↓
+Bayesian
+↓
+Trade Quality
+↓
+Adaptive Target
+↓
+Signal
+
+ou utiliza versão simplificada?
+
+Apresentar evidências.
+
+Responder:
+
+- Quantos sinais foram reconstruídos?
+- Quantos TP?
+- Quantos SL?
+- Quantos OPEN_UNRESOLVED?
+- Quantos EXPIRED_STATISTICALLY?
+
+Mostrar exemplos reais.
+
+Identificar qualquer simplificação ainda existente.
+
+======================================================================
+FASE 3 — AUDITORIA DO MONTE CARLO
+
+A correção elevou:
+
+P(TP)
+
+de aproximadamente:
+
+0%
+
+para
+
+40–44%
+
+Verificar se isso é consequência de:
+
+A) Correção legítima do algoritmo
+
+ou
+
+B) Apenas aumento excessivo do horizonte.
+
+Demonstrar:
+
+- Horizonte utilizado.
+- Pool utilizado.
+- Quantidade de amostras.
+- Regime utilizado.
+- Ajuste de spread.
+
+Validar:
+
+RANGE_COMPRESSION
+
+TRENDING_COMPRESSION
+
+TRENDING_EXPANSION
+
+REVERSAL_ZONE
+
+Confirmar que o Monte Carlo continua estatisticamente realista.
+
+======================================================================
+FASE 4 — AUDITORIA DAS MÉTRICAS
+
+Auditar:
+
+Sharpe
+
+Sortino
+
+Calmar
+
+Expectancy
+
+Profit Factor
+
+Win Rate
+
+Demonstrar:
+
+- Quais trades entram no cálculo.
+- Quantidade de trades utilizados.
+- Retornos utilizados.
+- Equity Curve utilizada.
+
+Verificar se existem métricas infladas.
+
+Explicar tecnicamente:
+
+Por que o Sharpe saiu de aproximadamente -7 para positivo.
+
+Validar se os resultados são plausíveis.
+
+======================================================================
+FASE 5 — AUDITORIA DO MACHINE LEARNING
+
+Demonstrar:
+
+- Dataset utilizado.
+- Quantidade de amostras.
+- Features utilizadas.
+- Método de treinamento.
+- Método de validação.
+
+Responder:
+
+O modelo influencia decisões reais?
+
+Ou apenas gera métricas exibidas?
+
+Mostrar evidências.
+
+======================================================================
+FASE 6 — AUDITORIA DE PERFORMANCE
+
+Detectar:
+
+- Código morto.
+- Engines parcialmente utilizadas.
+- Processamentos redundantes.
+- Loops duplicados.
+- Reprocessamentos desnecessários.
+- Cálculos repetidos.
+
+Apresentar ranking de desperdício:
+
+Alto
+Médio
+Baixo
+
+Não corrigir.
+
+Somente identificar.
+
+======================================================================
+FASE 7 — AUDITORIA DE CONSISTÊNCIA DOS SINAIS
+
+Selecionar amostra real de sinais.
+
+Para cada sinal demonstrar:
+
+Regime
+Tendência
+Experts
+Consensus
+Bayesian
+Monte Carlo
+Trade Quality
+Target
+Resultado
+
+Verificar:
+
+Existe coerência completa?
+
+Ou algum módulo ainda é ignorado?
+
+======================================================================
+FASE 8 — TESTE DE SOBREVIVÊNCIA
+
+Validar:
+
+Inicialização
+↓
+Download dos 10000 candles
+↓
+Reconstrução
+↓
+Sinais
+↓
+Nova inicialização
+↓
+Reconstrução novamente
+
+Confirmar:
+
+- O que é preservado.
+- O que é reconstruído.
+- O que é perdido.
+
+Apresentar evidências.
+
+======================================================================
+FASE 9 — NOTA FINAL
+
+Avaliar:
+
+Arquitetura
+Qualidade Estatística
+Historical Replay
+Machine Learning
+Monte Carlo
+Robustez Pós-Hibernação
+Confiabilidade dos Sinais
+Eficiência dos 10000 Candles
+
+Atribuir notas:
+
+0 a 10
+
+Emitir nota final do sistema.
+
+======================================================================
+REGRA FINAL
+
+Não realizar correções.
+
+Não modificar arquivos.
+
+Não implementar melhorias.
+
+Não alterar o projeto.
+
+Somente validar o estado atual do sistema e apresentar evidências técnicas detalhadas.
+
+Qualquer recomendação de correção deverá ser listada separadamente em um bloco chamado:
+
+"Correções Recomendadas para a Próxima Fase"
+
+sem executar nenhuma delas.
