@@ -1,0 +1,297 @@
+MISSÃO: AUDITORIA DEFINITIVA DE VALIDAÇÃO INSTITUCIONAL
+
+ATENÇÃO:
+
+NÃO ALTERE NENHUM ARQUIVO.
+
+NÃO ESCREVA CÓDIGO.
+
+NÃO CORRIJA NADA.
+
+NÃO IMPLEMENTE NADA.
+
+NÃO CRIE FEATURES.
+
+NÃO OTIMIZE.
+
+NÃO REFAÇA ARQUITETURA.
+
+Esta missão é EXCLUSIVAMENTE uma auditoria forense profunda baseada em evidências reais obtidas dos engines, APIs, bancos de dados, memória, sinais, métricas e histórico.
+
+Quero provas técnicas e não opiniões.
+
+━━━━━━━━━━━━━━━━━━━━━━━
+OBJETIVO PRINCIPAL
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Validar se o sistema finalmente atingiu maturidade suficiente para ser considerado um motor quantitativo coerente.
+
+Quero descobrir:
+
+1. O que realmente funciona.
+2. O que ainda é simulado.
+3. O que continua desconectado.
+4. O que está gerando estatísticas falsas.
+5. O que ainda impede o sistema de operar como um modelo quantitativo profissional.
+
+━━━━━━━━━━━━━━━━━━━━━━━
+FASE 1 — REPLAY INSTITUCIONAL
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Verifique detalhadamente:
+
+O replay continua simplificado?
+
+Ou agora ele reconstrói o pipeline completo?
+
+Para cada sinal histórico mostre evidências da existência de:
+
+- Expert Votes
+- Consensus
+- Quorum
+- Bayesian
+- Trade Quality
+- Market Trend
+- Monte Carlo
+- Regime
+- TP
+- SL
+- Expiração
+
+Responda:
+
+O replay atual utiliza exatamente o mesmo pipeline do modo ao vivo?
+
+SIM ou NÃO.
+
+Se NÃO:
+
+liste exatamente o que ainda está faltando.
+
+━━━━━━━━━━━━━━━━━━━━━━━
+FASE 2 — PERSISTÊNCIA REAL
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Verifique se existe persistência verdadeira.
+
+Audite:
+
+- Signal History
+- Bayesian Prior
+- Win Rate
+- Profit Factor
+- Expert Rankings
+- Estatísticas por Regime
+- Estatísticas por Perfil
+- Histórico de Trades
+- Histórico de Sinais
+
+Responda:
+
+Após reiniciar o sistema:
+
+O que é preservado?
+
+O que é reconstruído?
+
+O que é perdido?
+
+Quais dados continuam apenas em memória RAM?
+
+━━━━━━━━━━━━━━━━━━━━━━━
+FASE 3 — MONTE CARLO DEFINITIVO
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Localize TODAS as chamadas do Monte Carlo.
+
+Para cada chamada informe:
+
+- Arquivo
+- Função
+- Horizonte
+- Paths
+- Regime utilizado
+- Spread utilizado
+- Resultado atual
+
+Verifique se ainda existem múltiplos resultados diferentes para o mesmo mercado.
+
+Exemplo:
+
+MC Expert
+MC Dashboard
+MC Adaptive Signal
+MC Trade Quality
+
+Todos retornam o mesmo resultado?
+
+SIM ou NÃO.
+
+Se NÃO:
+
+explique exatamente por quê.
+
+━━━━━━━━━━━━━━━━━━━━━━━
+FASE 4 — VALIDAÇÃO ESTATÍSTICA
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Audite:
+
+- Sharpe
+- Sortino
+- Calmar
+- Expectancy
+- Kelly
+- Profit Factor
+- Win Rate
+
+Quero rastreabilidade completa.
+
+Mostre:
+
+1. Fonte dos dados.
+2. Número real de trades utilizados.
+3. Número de trades ignorados.
+4. Número de expirados.
+5. Número de pendentes.
+
+Verifique se existe qualquer dado artificial, mockado ou reconstruído que esteja contaminando as métricas.
+
+━━━━━━━━━━━━━━━━━━━━━━━
+FASE 5 — APROVEITAMENTO DOS 10.000 CANDLES
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Audite cada engine.
+
+Mostre:
+
+- Quantos candles utiliza.
+- Quantos ignora.
+- Como utiliza.
+- Qual valor produz.
+
+Calcule:
+
+Percentual real de aproveitamento dos 10.000 candles.
+
+Separar:
+
+- Uso estatístico.
+- Uso direcional.
+- Uso operacional.
+
+━━━━━━━━━━━━━━━━━━━━━━━
+FASE 6 — VALIDAÇÃO DOS SINAIS
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Capture o sinal atual completo.
+
+Mostre:
+
+- Regime
+- Trend
+- Hurst
+- Volatilidade
+- Consensus
+- Bayesian
+- Monte Carlo
+- Trade Quality
+- Quorum
+- Kelly
+
+Verifique se todos apontam para a mesma conclusão.
+
+Liste todas as inconsistências encontradas.
+
+━━━━━━━━━━━━━━━━━━━━━━━
+FASE 7 — APRENDIZADO REAL
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Audite:
+
+Machine Learning
+
+Verifique:
+
+- Número de amostras
+- Features
+- Accuracy
+- Validação
+- Atualização online
+- Persistência
+
+Responda:
+
+O modelo aprende continuamente?
+
+Ou apenas reaprende tudo quando reinicia?
+
+━━━━━━━━━━━━━━━━━━━━━━━
+FASE 8 — PERFORMANCE
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Audite:
+
+- Recomputações
+- Loops redundantes
+- Simulações repetidas
+- Engines sem uso
+- Imports mortos
+- Cálculos duplicados
+
+Crie ranking:
+
+CRÍTICO
+ALTO
+MÉDIO
+BAIXO
+
+━━━━━━━━━━━━━━━━━━━━━━━
+FASE 9 — TESTE DE SOBREVIVÊNCIA
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Simule mentalmente:
+
+1 reinício.
+
+24 horas.
+
+7 dias.
+
+30 dias.
+
+Responda:
+
+O sistema melhora?
+
+Permanece igual?
+
+Ou perde inteligência acumulada?
+
+━━━━━━━━━━━━━━━━━━━━━━━
+RELATÓRIO FINAL OBRIGATÓRIO
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Ao final gere:
+
+1. Nota da Arquitetura
+2. Nota Estatística
+3. Nota do Replay
+4. Nota da Persistência
+5. Nota do Machine Learning
+6. Nota dos Sinais
+7. Nota da Robustez
+8. Nota para Conta Demo
+9. Nota para Dinheiro Real
+
+Escala:
+
+0 a 10.
+
+Não faça alterações.
+
+Não implemente correções.
+
+Não escreva código.
+
+Apenas entregue evidências técnicas e conclusões fundamentadas.
